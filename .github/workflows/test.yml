@@ -39,8 +39,8 @@ jobs:
         run: |
           set -o pipefail
           go test -v ./... 2>&1 | tee "$RUNNER_TEMP/go-test.txt"
-      # Job logs need a GitHub sign-in, so copy the pbt report to the job summary,
-      # and turn each saved case that still fails into an annotation.
+      # Job logs need a GitHub sign-in. Turn each saved case that still fails into an
+      # annotation, which anyone can read, and copy the pbt report to the job summary.
       - name: report pbt failures
         if: failure()
         run: |

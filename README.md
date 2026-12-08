@@ -50,9 +50,9 @@ When a run fails, pbt saves the shrunk case under `testdata/pbt/`, and every lat
 `go test` replays the saved cases before it generates new sequences. This repository commits
 the case that `d1` saved. The workflow in [.github/workflows/test.yml](.github/workflows/test.yml)
 runs the tests against PostgreSQL on every push and pull request, so a change that brings
-the `d1` query back fails on the saved case. When the tests fail, the workflow copies the
-pbt report to the job summary and adds an annotation for each saved case that still fails,
-so you can read them without signing in to view the logs.
+the `d1` query back fails on the saved case. When the tests fail, the workflow adds an
+annotation for each saved case that still fails, which you can read on the pull request's
+Checks tab without signing in. Signed-in viewers also find the pbt report in the job summary.
 
 The `d1` run above replays the saved case first and fails on it at once. To watch pbt find
 and shrink `d1` from the start, move `testdata/pbt` out of the way before you run it.
