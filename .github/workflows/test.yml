@@ -36,4 +36,21 @@ jobs:
         run: go vet ./...
       # The saved cases under testdata/pbt replay before any new sequence.
       - name: test
-        run: go test -v ./...
+        run: |
+          set -o pipefail
+          go test -v ./... 2>&1 | tee "$RUNNER_TEMP/go-test.txt"
+      # Job logs need a GitHub sign-in, so copy the pbt report to the job summary,
+      # and turn each saved case that still fails into an annotation.
+      - name: report pbt failures
+        if: failure()
+        run: |
+          test -f "$RUNNER_TEMP/go-test.txt" || exit 0
+          {
+            echo '## pbt report'
+            echo
+            echo '```text'
+            grep -E -e '--- FAIL' -e '\[pbt\]' "$RUNNER_TEMP/go-test.txt" | sed -E 's/^ +//' | head -n 120
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          grep -oE 'saved counterexample [0-9a-f]+ still fails \(size [0-9]+\)' "$RUNNER_TEMP/go-test.txt" \
+            | sort -u | while read -r line; do echo "::error title=pbt::$line"; done
