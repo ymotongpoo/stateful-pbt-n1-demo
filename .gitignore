@@ -1,0 +1,17 @@
+# Ignore everything by default, then allow the files of the demo
+*
+!*/
+!.gitignore
+!LICENSE
+!README.md
+!API.md
+!go.mod
+!go.sum
+!db.sh
+!*.go
+!.github/workflows/*.yml
+# The cases that pbt saved: CI replays them on every run
+!testdata/pbt/**
+# Never commit credentials or local environment files
+.env
+.env.*

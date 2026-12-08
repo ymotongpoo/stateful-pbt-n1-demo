@@ -1,0 +1,7 @@
+go.ymotongpoo.com/pbt v1
+size 7
+# program (Commands) = Program{   var1 = CreateCustomer(true)   var2 = CreateProduct()   var3 = Import(var1, []pbt.Var{var2})   var4 = ArchiveProduct(var2) }
+# customer (SampledFrom(1 values)) = var1
+# products (SliceOfN(SampledFrom(1 values), 0, 5)) = []pbt.Var{var2}
+choices
+1 0 1 1 1 1 5 0 1 0 0 1 3 0 0
