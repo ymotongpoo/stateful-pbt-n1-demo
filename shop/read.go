@@ -154,7 +154,7 @@ func (s *Service) list(cid int, status string, limit int, existing *customerRow)
 	byOrder := map[int][]Item{}
 	for _, x := range items {
 		p := ps[x.pid]
-		if Variant == "d1" && p.Archived {
+		if p.Archived {
 			rows := s.query("SELECT id,name,price_cents,archived FROM products WHERE id=$1", p.ID)
 			defer rows.Close()
 			if rows.Next() {
